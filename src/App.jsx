@@ -10,7 +10,7 @@ import { Contact, Footer } from './components/Contact'
 
 const languageKey = 'portfolio-language'
 
-function initialLocale() {
+function savedLocale() {
   try {
     if (localStorage.getItem(languageKey) === 'en') return 'en'
   } catch {
@@ -19,25 +19,35 @@ function initialLocale() {
   return 'pt-BR'
 }
 
-export default function App() {
-  const [locale, setLocale] = useState(initialLocale)
+export default function App({ initialYear = new Date().getFullYear() }) {
+  const [locale, setLocale] = useState('pt-BR')
+  const [year, setYear] = useState(initialYear)
   const copy = content[locale]
+
+  useEffect(() => {
+    setLocale(savedLocale())
+    setYear(new Date().getFullYear())
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = locale
     document.title = copy.title
     document.querySelector('meta[name="description"]').content = copy.description
+  }, [locale, copy])
+
+  function changeLocale(nextLocale) {
+    setLocale(nextLocale)
     try {
-      localStorage.setItem(languageKey, locale)
+      localStorage.setItem(languageKey, nextLocale)
     } catch {
       // Keep the chosen language for the current visit.
     }
-  }, [locale, copy])
+  }
 
   return (
     <>
       <a className="skip-link" href="#conteudo">{copy.skip}</a>
-      <Header copy={copy} locale={locale} onLocaleChange={setLocale} />
+      <Header copy={copy} locale={locale} onLocaleChange={changeLocale} />
       <main id="conteudo" tabIndex="-1">
         <Hero copy={copy} />
         <About copy={copy} />
@@ -47,7 +57,7 @@ export default function App() {
         <Skills copy={copy} />
         <Contact copy={copy} />
       </main>
-      <Footer copy={copy} />
+      <Footer copy={copy} year={year} />
     </>
   )
 }

@@ -12,8 +12,7 @@ export function Contact({ copy }) {
   )
 }
 
-export function Footer({ copy }) {
-  const year = new Date().getFullYear()
+export function Footer({ copy, year }) {
   return (
     <footer className="container footer">
       <span><Monogram />© {year} Lucas Matos</span>
