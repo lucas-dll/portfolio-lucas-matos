@@ -11,6 +11,13 @@
     <meta property="og:url" content="https://lucas-dll.github.io/portfolio-lucas-matos/">
     <link rel="canonical" href="https://lucas-dll.github.io/portfolio-lucas-matos/">
     <link rel="icon" href="%BASE_URL%logos/lm.svg" type="image/svg+xml">
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {}
+    </script>
     <title>Lucas Matos — Portfólio</title>
   </head>
   <body>

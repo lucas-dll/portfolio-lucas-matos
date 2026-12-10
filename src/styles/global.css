@@ -89,3 +89,43 @@ svg { flex-shrink: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+:root {
+  --accent-ink: #161025;
+  --art-panel: #0d0d147c;
+  --art-shadow: #08070e75;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f7f6fa;
+  --background-secondary: #fff;
+  --surface: #eeebf6;
+  --accent-color: #5e3da2;
+  --accent-strong: #875bc8;
+  --accent-ink: #fff;
+  --text: #211b30;
+  --muted: #534b64;
+  --border: #dad4e6;
+  --art-panel: #f8f5ff;
+  --art-shadow: #3a245025;
+}
+
+.site-header { background: var(--background); backdrop-filter: none; }
+.button-primary { color: var(--accent-ink); }
+:root[data-theme="light"] .button-primary:hover { background: #4e318b; }
+.theme-toggle {
+  display: grid; place-items: center; inline-size: 39px; block-size: 39px; padding: 0;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--background-secondary); color: var(--accent-color);
+  transition: background .2s, border-color .2s;
+}
+.theme-moon, :root[data-theme="light"] .theme-sun { display: none; }
+:root[data-theme="light"] .theme-moon { display: block; }
+.theme-toggle:hover, .theme-toggle:active { background: var(--accent-soft); border-color: var(--accent-border); }
+.button:active { transform: translateY(1px); }
+.navigation a:active, .navigation a:focus-visible { color: var(--accent-color); }
+@media (max-width: 550px) {
+  .header-controls { gap: 5px; }
+  .theme-toggle { inline-size: 34px; }
+  .languages button { min-width: 31px; }
+}

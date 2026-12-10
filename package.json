@@ -1,6 +1,6 @@
 {
   "name": "portfolio-lucas-matos",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Portfólio bilíngue de Lucas Matos em React e Vite.",
   "scripts": {
     "test": "playwright test",

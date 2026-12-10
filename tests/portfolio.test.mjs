@@ -93,3 +93,15 @@ test('a cor das marcas acompanha o tema e os destinos externos estão associados
   await expect(contact.getByRole('link', { name: 'lucasdll77@gmail.com' })).toHaveAttribute('href', 'mailto:lucasdll77@gmail.com')
   await expect(page.getByRole('link', { name: 'Ver demonstração' })).toHaveAttribute('href', 'https://guia-do-aluno-omega.vercel.app/')
 })
+
+test('persiste o tema claro e exibe seis categorias de competências', async ({ page }) => {
+  await page.goto('./')
+  const theme = page.getByRole('button', { name: 'Tema claro', exact: true })
+  await theme.click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.reload()
+  await expect(theme).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.skill-category')).toHaveCount(6)
+  await expect(page.locator('#competencias .skill')).toHaveCount(18)
+  await expect(page.locator('.project-gallery img')).toHaveCount(2)
+})

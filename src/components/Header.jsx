@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 
 export function Monogram() {
   return (
@@ -11,6 +11,21 @@ export function Monogram() {
 }
 
 export function Header({ copy, locale, onLocaleChange }) {
+  const [light, setLight] = useState(false)
+
+  useEffect(() => {
+    setLight(document.documentElement.dataset.theme === 'light')
+  }, [])
+
+  function toggleTheme() {
+    const nextTheme = light ? 'dark' : 'light'
+    document.documentElement.dataset.theme = nextTheme
+    setLight(!light)
+    try {
+      localStorage.setItem('portfolio-theme', nextTheme)
+    } catch {}
+  }
+
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
   const navigation = useRef(null)
@@ -53,7 +68,11 @@ export function Header({ copy, locale, onLocaleChange }) {
             <button type="button" lang="pt-BR" aria-label="Português do Brasil" aria-pressed={locale === 'pt-BR'} onClick={() => onLocaleChange('pt-BR')}>PT</button>
             <button type="button" lang="en" aria-label="English" aria-pressed={locale === 'en'} onClick={() => onLocaleChange('en')}>EN</button>
           </div>
-          <button className="menu-toggle" type="button" ref={toggle} aria-expanded={open} aria-controls="main-navigation" aria-label={open ? copy.closeMenu : copy.openMenu} onClick={() => setOpen(!open)}>
+          <button className="theme-toggle" type="button" aria-label={locale === 'en' ? 'Light theme' : 'Tema claro'} aria-pressed={light} onClick={toggleTheme}>
+            <Sun size={19} className="theme-sun" aria-hidden="true" />
+            <Moon size={19} className="theme-moon" aria-hidden="true" />
+          </button>
+          <button className="menu-toggle"  type="button" ref={toggle} aria-expanded={open} aria-controls="main-navigation" aria-label={open ? copy.closeMenu : copy.openMenu} onClick={() => setOpen(!open)}>
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>

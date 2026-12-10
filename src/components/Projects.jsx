@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowUpRight, Bitcoin, CodeXml, FileBadge, Workflow } from 'lucide-react'
 import { FaTelegramPlane } from 'react-icons/fa'
 import { asset } from '../data/content'
@@ -18,15 +19,33 @@ function WorkflowArt({ alt, caption }) {
   )
 }
 
+function ProjectGallery({ images, alts, captions }) {
+  const [active, setActive] = useState(0)
+  return (
+    <div className="project-gallery">
+      <div className="project-visual">
+        {images.map((path, index) => (
+          <img key={path} src={asset(path)} hidden={index !== active} alt={alts[index]} width="1280" height="720" loading="lazy" />
+        ))}
+      </div>
+      <div className="gallery-controls">
+        {captions.map((caption, index) => (
+          <button key={caption} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>{caption}</button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function ProjectCard({ project, locale, copy }) {
-  const { title, category, description, alt, tags } = project[locale]
+  const { title, category, description, alt, alts, captions, tags } = project[locale]
   return (
     <article className="project-card">
-      <div className="project-visual">
+      {project.images ? <ProjectGallery images={project.images} alts={alts} captions={captions} /> : <div className="project-visual">
         {project.image
           ? <img src={asset(project.image)} alt={alt} width="960" height="540" loading="lazy" />
           : <WorkflowArt alt={alt} caption={copy.illustration} />}
-      </div>
+      </div>}
       <div className="project-body">
         <p className="project-category">{category}</p>
         <h3>{title}</h3>

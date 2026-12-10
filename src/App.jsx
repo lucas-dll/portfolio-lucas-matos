@@ -25,6 +25,25 @@ export default function App({ initialYear = new Date().getFullYear() }) {
   const copy = content[locale]
 
   useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const observer = new IntersectionObserver(entries => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        if (!motion.matches) {
+          target.animate(
+            [{ opacity: .8, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 245, easing: 'ease-out' },
+          )
+        }
+      }
+    }, { threshold: .12 })
+    document.querySelectorAll('.section-heading, .project-card, .skill-category').forEach(node => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     setLocale(savedLocale())
     setYear(new Date().getFullYear())
   }, [])
@@ -54,7 +73,7 @@ export default function App({ initialYear = new Date().getFullYear() }) {
         <Education copy={copy} />
         <Projects copy={copy} locale={locale} />
         <Certificates copy={copy} locale={locale} />
-        <Skills copy={copy} />
+        <Skills copy={copy} locale={locale} />
         <Contact copy={copy} />
       </main>
       <Footer copy={copy} year={year} />

@@ -109,16 +109,41 @@
   .footer { flex-wrap: wrap; gap: 4px 12px; padding-block: 11px; }
 }
 
-@keyframes section-enter {
-  from { opacity: .68; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+.project-gallery img[hidden] { display: none; }
+.project-gallery img { object-fit: contain; background: #f0f5f7; }
+.gallery-controls { display: flex; gap: 4px; margin-top: 7px; }
+.gallery-controls button {
+  flex: 1; min-height: 34px; padding: 3px 7px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--muted); font-size: .74rem;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .section-heading {
-      animation: section-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 95%;
-    }
-  }
+.gallery-controls button[aria-pressed="true"], .gallery-controls button:hover {
+  color: var(--accent-color); border-color: var(--accent-border); background: var(--accent-soft);
+}
+.skills-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.skill-category {
+  display: grid; grid-template-rows: auto 1fr; min-width: 0;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--background-secondary);
+}
+.skill-category header { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+.skill-category h3 { color: var(--text); font-size: .87rem; }
+.skill-category header p { color: var(--muted); font-size: .73rem; margin-top: 4px; }
+.skill-category .skills-grid {
+  display: flex; flex-wrap: wrap; border: 0; border-radius: 0 0 9px 9px;
+  overflow: visible; gap: 1px;
+}
+.skill-category .skill { flex: 1 1 88px; min-height: 78px; border-radius: 4px; }
+.skill svg { transition: transform .18s; }
+.skill:focus-visible, .skill:active { background: var(--accent-soft); outline-offset: -3px; }
+.skill:focus-visible svg, .skill:active svg { transform: translateY(-2px); }
+.project-card:active, .certificate-card a:active { border-color: var(--accent-color); }
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover { transform: translateY(-3px); }
+  .skill:hover svg { transform: translateY(-2px); }
+}
+@media (max-width: 580px) {
+  .skills-categories { grid-template-columns: 1fr; gap: 9px; }
+  .skill-category .skill { flex-basis: 74px; min-height: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover, .project-card:hover img, .skill svg, .button:hover, .button:active { transform: none; }
 }
